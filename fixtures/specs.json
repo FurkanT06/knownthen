@@ -1,0 +1,20 @@
+[
+  {
+    "name": "credit_score",
+    "feature": "credit_score",
+    "aggregation": "latest",
+    "lookback_seconds": null
+  },
+  {
+    "name": "spend_7d_cents",
+    "feature": "spend_cents",
+    "aggregation": "sum",
+    "lookback_seconds": 604800
+  },
+  {
+    "name": "transactions_7d",
+    "feature": "spend_cents",
+    "aggregation": "count",
+    "lookback_seconds": 604800
+  }
+]

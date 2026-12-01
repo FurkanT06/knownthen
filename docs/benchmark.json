@@ -1,0 +1,213 @@
+{
+  "benchmark_version": "1.0.0",
+  "generated_at_utc": "2026-11-30T20:12:43.416278Z",
+  "synthetic": true,
+  "generator_version": "1.0.0",
+  "parameters": {
+    "records": 12000,
+    "requests": 200,
+    "trials": 3,
+    "seed": 20261130,
+    "warmups_per_mode": 1
+  },
+  "versions": {
+    "engine": "1.0.0",
+    "contract": "1.0.0"
+  },
+  "runtime": {
+    "python_version": "3.12.14",
+    "python_implementation": "CPython",
+    "sqlite_version": "3.53.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count_reported": 9,
+    "cpu_affinity_count": 9,
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "clock_resolution_seconds": 1e-09,
+    "single_process": true,
+    "storage": "temporary file-backed SQLite database in this execution environment",
+    "sqlite_settings": {
+      "journal_mode": "wal",
+      "synchronous": 2
+    }
+  },
+  "workload": {
+    "physical_revision_rows": 12000,
+    "logical_records": 6000,
+    "entities_with_facts": 100,
+    "sources": 2,
+    "revision_rows_above_one": 6000,
+    "retraction_rows": 750,
+    "known_after_base_decision_rows": 4500,
+    "event_after_base_decision_rows": 750,
+    "base_decision_at": "2026-11-23T12:00:00.000000Z",
+    "requests": 200,
+    "missing_entity_requests": 10,
+    "feature_specs": [
+      {
+        "name": "latest_signal",
+        "feature": "signal",
+        "aggregation": "latest",
+        "lookback_seconds": null
+      },
+      {
+        "name": "signal_sum_7d",
+        "feature": "signal",
+        "aggregation": "sum",
+        "lookback_seconds": 604800
+      },
+      {
+        "name": "signal_count_7d",
+        "feature": "signal",
+        "aggregation": "count",
+        "lookback_seconds": 604800
+      }
+    ],
+    "logical_record_scenarios": {
+      "boundary_revisions": 750,
+      "expired_event_correction": 750,
+      "future_event_correction": 750,
+      "late_arrival": 750,
+      "late_correction": 750,
+      "late_retraction": 750,
+      "on_time": 750,
+      "out_of_order_revision_clocks": 750
+    },
+    "input_order": "seeded shuffled revision rows and requests",
+    "raw_originals_sha256": "ffec6bb3f1527aa810efd6eebfed9aa0fbf577e0d27a473139592517e6fe676b",
+    "raw_requests_sha256": "5bc9d0aa12759b187536fd77b649cd1b7de767902ce2324905d1e3d44f9706cf",
+    "source_csvs": [
+      {
+        "source": "synthetic_a",
+        "rows": 6000,
+        "bytes": 617485,
+        "sha256": "fdcd4b8d68ce22ff200dc560859a8b8912d9e50f7d9ffe11e2fe1cdae4571d79"
+      },
+      {
+        "source": "synthetic_b",
+        "rows": 6000,
+        "bytes": 615199,
+        "sha256": "a53d0cb888d4bcf3f369dfa8e7e30b050f4977b185d7aea72797863eb73b6c02"
+      }
+    ]
+  },
+  "timings": {
+    "unit": "seconds",
+    "generation_and_serialization_seconds": 0.12248928200006048,
+    "database_initialization_seconds": 0.001019925000036892,
+    "ingestion_seconds": 0.3091752219997943,
+    "warmup_seconds": {
+      "as_known": 0.4906382550007038,
+      "event_time": 0.5383599070000855
+    },
+    "modes": {
+      "as_known": {
+        "trials_seconds": [
+          0.49541032599972823,
+          0.48526029599997855,
+          0.46800475500003813
+        ],
+        "median_seconds": 0.48526029599997855,
+        "min_seconds": 0.46800475500003813,
+        "max_seconds": 0.49541032599972823
+      },
+      "event_time": {
+        "trials_seconds": [
+          0.5371454779997293,
+          0.5198469219994877,
+          0.4996864109998569
+        ],
+        "median_seconds": 0.5198469219994877,
+        "min_seconds": 0.4996864109998569,
+        "max_seconds": 0.5371454779997293
+      }
+    },
+    "oracle_evaluation_seconds": {
+      "as_known": 0.047158166999906825,
+      "event_time": 0.036696784000014304
+    },
+    "oracle_evaluation_total_seconds": 0.08385495099992113,
+    "comparison_with_persistence_seconds": 0.9551556709993747,
+    "replay_seconds": {
+      "as_known": 0.5629429219998201,
+      "event_time": 0.5502158679992135
+    },
+    "query_scope": "build_report(persist=False): validation, connection, read transaction, snapshot loading and hashing, SQL, output hashing and manifest; excludes ingestion, persistence, oracle and HTTP/UI",
+    "trial_order": "as_known then event_time on odd trials; reversed on even trials",
+    "cache_conditions": "one warmup per mode; database and operating-system cache not flushed; each report opens a new connection"
+  },
+  "verification": {
+    "oracle": "tests.oracle.evaluate_rows",
+    "oracle_input": "original generated fact dictionaries before ingestion; no ledger.rows() data",
+    "all_warmup_and_measured_reports_match_oracle": true,
+    "warmup_and_measured_reports_checked": 8,
+    "persisted_comparison_reports_match_oracle": true,
+    "row_count_each_mode": 200,
+    "cell_count_each_mode": 600,
+    "cells_checked_per_mode_pair": 1200,
+    "compared_cells": 600,
+    "changed_cells": 482,
+    "changed_cells_by_feature": {
+      "latest_signal": 132,
+      "signal_count_7d": 160,
+      "signal_sum_7d": 190
+    },
+    "change_reason_counts": {
+      "late_arrival": 132,
+      "late_retraction": 124,
+      "late_revision": 226
+    },
+    "ledger_counts_after_persistence": {
+      "batches": 2,
+      "facts": 12000,
+      "quarantined_rows": 0,
+      "runs": 2
+    },
+    "replay": {
+      "as_known": {
+        "matches": true,
+        "run_id": "c7e07bfa1e1d7fa32bb51e824e2d0146f5c7fec305f5344a938e5e1a0fe9645e",
+        "original_hash": "234d2e05c64d3c80b38109cf62cdf641c9e55433cd8761e355b95aaf0ebf12d9",
+        "replayed_hash": "234d2e05c64d3c80b38109cf62cdf641c9e55433cd8761e355b95aaf0ebf12d9",
+        "input_matches": true
+      },
+      "event_time": {
+        "matches": true,
+        "run_id": "412f29aeb79629d756e357f13de30135a319b39bc3dc9f8bc459eca1c3bba6d9",
+        "original_hash": "813d5a70ea4199334afcc0409a7541e1000fe089bebef860320470508cb913fe",
+        "replayed_hash": "813d5a70ea4199334afcc0409a7541e1000fe089bebef860320470508cb913fe",
+        "input_matches": true
+      }
+    }
+  },
+  "hashes": {
+    "input_sha256": "2f4f80fbfcab8479d62a6f534c59a38a60e2f69b7f504f93ba1513f76c64815e",
+    "sql_sha256": "38586cb8a5acac86cf038ec12652137bc1d9dac730df8d17a1077cb5219c9dd3",
+    "batch_ids": [
+      "14994dc4cfcc8c913d3a4da11c4abb0470bd81b289a952cd75aac41f37514175",
+      "1c96f622564a98f84d50b9d570f93cd3d98d309b23856edb52c4e0e7ed98ba92"
+    ],
+    "modes": {
+      "as_known": {
+        "run_id": "c7e07bfa1e1d7fa32bb51e824e2d0146f5c7fec305f5344a938e5e1a0fe9645e",
+        "request_sha256": "6af23dac63e912419251003425b8e1c232a41cc458c7ac18be3b9d52b3209de2",
+        "output_sha256": "234d2e05c64d3c80b38109cf62cdf641c9e55433cd8761e355b95aaf0ebf12d9",
+        "oracle_output_sha256": "234d2e05c64d3c80b38109cf62cdf641c9e55433cd8761e355b95aaf0ebf12d9"
+      },
+      "event_time": {
+        "run_id": "412f29aeb79629d756e357f13de30135a319b39bc3dc9f8bc459eca1c3bba6d9",
+        "request_sha256": "5bc86a7e8b2294cc198bf6a17c2aa45428f0bd0c1d73e77f147505f6ba7a8732",
+        "output_sha256": "813d5a70ea4199334afcc0409a7541e1000fe089bebef860320470508cb913fe",
+        "oracle_output_sha256": "813d5a70ea4199334afcc0409a7541e1000fe089bebef860320470508cb913fe"
+      }
+    }
+  },
+  "caveats": [
+    "All histories and requests are synthetic; changed cells measure disagreement between two reconstruction policies, not model accuracy or business impact.",
+    "known_at is a trusted source declaration, not certified ingestion time or proof that a real serving system possessed a record.",
+    "This is one single-process local SQLite workload with warm caches, not a throughput, concurrency, production-capacity or distributed-system benchmark.",
+    "Query timings include full snapshot hashing and manifest creation; they are not SQL-only latency. Oracle timing is reference verification work, not a comparable optimized baseline.",
+    "Input hashes, semantic results and run identity are reproducible for the recorded generator/runtime versions; elapsed times depend on environment and load."
+  ]
+}

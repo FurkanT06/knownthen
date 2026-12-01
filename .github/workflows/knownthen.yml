@@ -1,0 +1,37 @@
+name: KnownThen checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install package and interface test dependencies
+        run: python -m pip install -c constraints.txt -e ".[test]"
+      - name: Storage, temporal SQL, oracle, API and CLI checks
+        run: python -m unittest discover -s tests -v
+      - name: Dashboard JavaScript syntax
+        run: node --check knownthen/static/app.js
+      - name: Small independently checked benchmark
+        run: python scripts/benchmark.py --records 256 --requests 16 --trials 1 --seed 7 --output benchmark-ci.json
+      - name: Preserve measurement evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: knownthen-benchmark-python-${{ matrix.python }}
+          path: benchmark-ci.json
+          retention-days: 14

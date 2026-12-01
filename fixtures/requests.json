@@ -1,0 +1,27 @@
+[
+  {
+    "request_id": "decision-01",
+    "entity_id": "guest-001",
+    "decision_at": "2026-11-23T12:00:00Z"
+  },
+  {
+    "request_id": "decision-02",
+    "entity_id": "guest-002",
+    "decision_at": "2026-11-23T12:00:00Z"
+  },
+  {
+    "request_id": "decision-03",
+    "entity_id": "guest-003",
+    "decision_at": "2026-11-23T12:00:00Z"
+  },
+  {
+    "request_id": "decision-04",
+    "entity_id": "guest-004",
+    "decision_at": "2026-11-23T12:00:00Z"
+  },
+  {
+    "request_id": "decision-05",
+    "entity_id": "guest-005",
+    "decision_at": "2026-11-23T12:00:00Z"
+  }
+]

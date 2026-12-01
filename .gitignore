@@ -1,0 +1,35 @@
+# Local environments and package/build outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# User imports, persistent service state, and generated reports
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+benchmark-local.json
+benchmark-ci.json
+demo-report.json
+comparison.json
+as-known.json
+
+# Local credentials and editor/platform files
+.env
+.env.*
+!.env.example
+.openai/
+.DS_Store
+.idea/
+.vscode/

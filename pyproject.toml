@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knownthen"
+version = "1.0.0"
+description = "Auditable, two-clock SQL feature reconstruction with immutable ingestion and replay"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.141.1", "uvicorn==0.52.1"]
+
+[project.optional-dependencies]
+test = ["httpx==0.28.1"]
+
+[project.scripts]
+knownthen = "knownthen.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["knownthen*"]
+
+[tool.setuptools.package-data]
+knownthen = ["queries.sql", "static/*.html", "static/*.css", "static/*.js", "static/*.svg"]
